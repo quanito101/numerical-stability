@@ -1,0 +1,4 @@
+/embeddings_float64.npz
+/embeddings_float32.npz
+/embeddings_float16.npz
+/embeddings_int8.npz

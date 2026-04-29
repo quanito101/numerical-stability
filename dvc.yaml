@@ -1,0 +1,98 @@
+stages:
+
+  prepare:
+    cmd: python src/prepare_data.py
+    deps:
+      - src/prepare_data.py
+      - data/raw
+    params:
+      - data.min_speakers
+      - data.min_reps_per_speaker
+    outs:
+      - data/processed/manifest.csv
+    metrics:
+      - data/processed/stats.json:
+          cache: false
+
+  extract:
+    cmd: python src/extract_embeddings.py
+    deps:
+      - src/extract_embeddings.py
+      - data/processed/manifest.csv
+    params:
+      - embeddings.model
+      - embeddings.layer
+      - embeddings.pooling
+      - embeddings.target_sr
+    outs:
+      - data/embeddings/embeddings.npz
+    metrics:
+      - data/embeddings/extraction_stats.json:
+          cache: false
+
+  convert:
+    cmd: python src/convert_precision.py
+    deps:
+      - src/convert_precision.py
+      - data/embeddings/embeddings.npz
+    params:
+      - precision.levels
+    outs:
+      - data/precision/embeddings_float64.npz
+      - data/precision/embeddings_float32.npz
+      - data/precision/embeddings_float16.npz
+      - data/precision/embeddings_int8.npz
+    metrics:
+      - data/precision/precision_report.json:
+          cache: false
+
+  distances:
+    cmd: python src/compute_distances.py
+    deps:
+      - src/compute_distances.py
+      - data/precision/embeddings_float64.npz
+      - data/precision/embeddings_float32.npz
+      - data/precision/embeddings_float16.npz
+      - data/precision/embeddings_int8.npz
+    params:
+      - distances.metric
+    outs:
+      - data/distances/distances_float64.npz
+      - data/distances/distances_float32.npz
+      - data/distances/distances_float16.npz
+      - data/distances/distances_int8.npz
+    metrics:
+      - data/distances/distances_report.json:
+          cache: false
+
+  visualise:
+    cmd: python src/visualise.py
+    deps:
+      - src/visualise.py
+      - data/distances/distances_float64.npz
+      - data/distances/distances_float32.npz
+      - data/distances/distances_float16.npz
+      - data/distances/distances_int8.npz
+      - data/precision/precision_report.json
+      - data/distances/distances_report.json
+    params:
+      - visualisation.kde_bw
+      - visualisation.dpi
+    outs:
+      - results/figures/kde_intra_inter_by_level.png
+      - results/figures/kde_overlay_all_levels.png
+      - results/figures/intra_inter_comparison.png
+      - results/figures/ratio_evolution.png
+      - results/figures/computational_impact.png
+
+  analyse:
+    cmd: python src/analyse.py
+    deps:
+      - src/analyse.py
+      - data/distances/distances_report.json
+      - data/precision/precision_report.json
+    params:
+      - embeddings.model
+    outs:
+      - results/analysis.md:
+          cache: false

@@ -1,0 +1,8 @@
+{
+  "n_embeddings": 1367,
+  "embedding_dim": 768,
+  "model": "facebook/wav2vec2-base",
+  "layer": -1,
+  "pooling": "mean",
+  "extraction_time_s": 327.02
+}

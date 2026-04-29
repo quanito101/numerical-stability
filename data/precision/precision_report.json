@@ -1,0 +1,22 @@
+{
+  "float64": {
+    "file_size_bytes": 4569905,
+    "file_size_mb": 4.358,
+    "conversion_time_s": 0.9063
+  },
+  "float32": {
+    "file_size_bytes": 3907796,
+    "file_size_mb": 3.727,
+    "conversion_time_s": 0.2193
+  },
+  "float16": {
+    "file_size_bytes": 1954867,
+    "file_size_mb": 1.864,
+    "conversion_time_s": 0.0999
+  },
+  "int8": {
+    "file_size_bytes": 1016282,
+    "file_size_mb": 0.969,
+    "conversion_time_s": 0.1011
+  }
+}

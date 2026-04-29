@@ -1,0 +1,51 @@
+# ── DVC ───────────────────────────────────────────────────────
+/tmp
+.dvc/tmp
+.dvc/cache
+
+# ── Data ──────────────────────────────────────────────────────
+# Raw corpus files (large, downloaded manually)
+data/raw/
+
+# Intermediate and output data (tracked by DVC, not git)
+data/processed/
+data/embeddings/
+data/precision/
+data/distances/
+
+# ── Results ───────────────────────────────────────────────────
+# Figures are large binaries — tracked by DVC
+results/figures/
+
+# analysis.md is small and human-readable — commit it to git
+!results/analysis.md
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ───────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── HuggingFace cache ──────────────────────────────────────────
+# (cached model weights, can be re-downloaded)
+~/.cache/huggingface/
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editors ───────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo

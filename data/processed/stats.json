@@ -1,0 +1,44 @@
+{
+  "n_intervals": 1367,
+  "n_words": 12,
+  "n_speakers": 19,
+  "speakers": [
+    "AB",
+    "AB2",
+    "AG",
+    "AN",
+    "AR",
+    "CB",
+    "DD",
+    "KB",
+    "KL",
+    "KV",
+    "MD",
+    "MM",
+    "RN",
+    "SD",
+    "SH",
+    "SV",
+    "UR",
+    "UV",
+    "YC"
+  ],
+  "words": [
+    "cache cache",
+    "divan",
+    "garage",
+    "hier",
+    "j'en chie",
+    "juxtaposer",
+    "louche",
+    "pas ceux",
+    "pour gabriel",
+    "sérieux",
+    "tsarine",
+    "tulle"
+  ],
+  "l1_counts": {
+    "fr": 9,
+    "ru": 10
+  }
+}

@@ -1,0 +1,218 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare_data.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: baa17b32cb73a7e60757fd7f80212a00.dir
+      size: 738309514
+      nfiles: 5931
+    - path: src/prepare_data.py
+      hash: md5
+      md5: 565349a305fddc1823f9cdb17498b52a
+      size: 9722
+    params:
+      params.yaml:
+        data.min_reps_per_speaker: 2
+        data.min_speakers: 2
+    outs:
+    - path: data/processed/manifest.csv
+      hash: md5
+      md5: 6c31c1a94634f8c4c2b869adb9d8d290
+      size: 205490
+    - path: data/processed/stats.json
+      hash: md5
+      md5: 88268eef9a2a12bd4d5beaeac5ef3a55
+      size: 568
+  extract:
+    cmd: python src/extract_embeddings.py
+    deps:
+    - path: data/processed/manifest.csv
+      hash: md5
+      md5: 6c31c1a94634f8c4c2b869adb9d8d290
+      size: 205490
+    - path: src/extract_embeddings.py
+      hash: md5
+      md5: 9c6461230b582af36e8e0cc3464cc697
+      size: 7604
+    params:
+      params.yaml:
+        embeddings.layer: -1
+        embeddings.model: facebook/wav2vec2-base
+        embeddings.pooling: mean
+        embeddings.target_sr: 16000
+    outs:
+    - path: data/embeddings/embeddings.npz
+      hash: md5
+      md5: 536787355cb0ce9de389e0efb955f0f2
+      size: 4569905
+    - path: data/embeddings/extraction_stats.json
+      hash: md5
+      md5: ec78e4f14b5684f8b9238e7951a176ef
+      size: 161
+  convert:
+    cmd: python src/convert_precision.py
+    deps:
+    - path: data/embeddings/embeddings.npz
+      hash: md5
+      md5: 536787355cb0ce9de389e0efb955f0f2
+      size: 4569905
+    - path: src/convert_precision.py
+      hash: md5
+      md5: c84a8fb3adf1e3d19594000318e7863a
+      size: 6423
+    params:
+      params.yaml:
+        precision.levels:
+        - float64
+        - float32
+        - float16
+        - int8
+    outs:
+    - path: data/precision/embeddings_float16.npz
+      hash: md5
+      md5: 6e0a1aed1e019ca66886db4c9997f22f
+      size: 1954867
+    - path: data/precision/embeddings_float32.npz
+      hash: md5
+      md5: 349b30fe2037dc2e1d23bf88cca20d57
+      size: 3907796
+    - path: data/precision/embeddings_float64.npz
+      hash: md5
+      md5: 536787355cb0ce9de389e0efb955f0f2
+      size: 4569905
+    - path: data/precision/embeddings_int8.npz
+      hash: md5
+      md5: e32e22e3ca49cb58143646aadde72f07
+      size: 1016282
+    - path: data/precision/precision_report.json
+      hash: md5
+      md5: 41a8c9199e8f694311ace73da91e2745
+      size: 464
+  distances:
+    cmd: python src/compute_distances.py
+    deps:
+    - path: data/precision/embeddings_float16.npz
+      hash: md5
+      md5: 6e0a1aed1e019ca66886db4c9997f22f
+      size: 1954867
+    - path: data/precision/embeddings_float32.npz
+      hash: md5
+      md5: 349b30fe2037dc2e1d23bf88cca20d57
+      size: 3907796
+    - path: data/precision/embeddings_float64.npz
+      hash: md5
+      md5: 536787355cb0ce9de389e0efb955f0f2
+      size: 4569905
+    - path: data/precision/embeddings_int8.npz
+      hash: md5
+      md5: e32e22e3ca49cb58143646aadde72f07
+      size: 1016282
+    - path: src/compute_distances.py
+      hash: md5
+      md5: b396c8fb57cc996b7969dc52c058c4a8
+      size: 7373
+    params:
+      params.yaml:
+        distances.metric: cosine
+    outs:
+    - path: data/distances/distances_float16.npz
+      hash: md5
+      md5: 5b82f2e9895296826ecc5a2799b7b0cb
+      size: 1978754
+    - path: data/distances/distances_float32.npz
+      hash: md5
+      md5: 1b2be4e0bb2a6231d65b52346722204e
+      size: 1979356
+    - path: data/distances/distances_float64.npz
+      hash: md5
+      md5: 1b2be4e0bb2a6231d65b52346722204e
+      size: 1979356
+    - path: data/distances/distances_int8.npz
+      hash: md5
+      md5: ffb13d433cf0f25f0f8613798b98417c
+      size: 1978738
+    - path: data/distances/distances_report.json
+      hash: md5
+      md5: e53ef930ac17da011b584c63fbdc679d
+      size: 1080
+  visualise:
+    cmd: python src/visualise.py
+    deps:
+    - path: data/distances/distances_float16.npz
+      hash: md5
+      md5: 5b82f2e9895296826ecc5a2799b7b0cb
+      size: 1978754
+    - path: data/distances/distances_float32.npz
+      hash: md5
+      md5: 1b2be4e0bb2a6231d65b52346722204e
+      size: 1979356
+    - path: data/distances/distances_float64.npz
+      hash: md5
+      md5: 1b2be4e0bb2a6231d65b52346722204e
+      size: 1979356
+    - path: data/distances/distances_int8.npz
+      hash: md5
+      md5: ffb13d433cf0f25f0f8613798b98417c
+      size: 1978738
+    - path: data/distances/distances_report.json
+      hash: md5
+      md5: e53ef930ac17da011b584c63fbdc679d
+      size: 1080
+    - path: data/precision/precision_report.json
+      hash: md5
+      md5: 41a8c9199e8f694311ace73da91e2745
+      size: 464
+    - path: src/visualise.py
+      hash: md5
+      md5: 33b25c2b597d70544c5356e64a53d961
+      size: 11256
+    params:
+      params.yaml:
+        visualisation.dpi: 150
+        visualisation.kde_bw: 0.05
+    outs:
+    - path: results/figures/computational_impact.png
+      hash: md5
+      md5: 0b97c6fc90acf029821b368a8b13a5f4
+      size: 70455
+    - path: results/figures/intra_inter_comparison.png
+      hash: md5
+      md5: c5bc2c1eece318c910ff25b753f9502f
+      size: 50319
+    - path: results/figures/kde_intra_inter_by_level.png
+      hash: md5
+      md5: 1f49f4b8a36e5f2cf7b8a74c4221c762
+      size: 206056
+    - path: results/figures/kde_overlay_all_levels.png
+      hash: md5
+      md5: 419304fe2d8f8493c53df774b5be5626
+      size: 119588
+    - path: results/figures/ratio_evolution.png
+      hash: md5
+      md5: 6fbdae6ae8420495f81a1b85092f8c82
+      size: 39532
+  analyse:
+    cmd: python src/analyse.py
+    deps:
+    - path: data/distances/distances_report.json
+      hash: md5
+      md5: e53ef930ac17da011b584c63fbdc679d
+      size: 1080
+    - path: data/precision/precision_report.json
+      hash: md5
+      md5: 41a8c9199e8f694311ace73da91e2745
+      size: 464
+    - path: src/analyse.py
+      hash: md5
+      md5: 046aa91fb45a41a6005797a2d6a524a4
+      size: 6432
+    params:
+      params.yaml:
+        embeddings.model: facebook/wav2vec2-base
+    outs:
+    - path: results/analysis.md
+      hash: md5
+      md5: 7e23b9599a95ac2453f1a3a594832917
+      size: 3508

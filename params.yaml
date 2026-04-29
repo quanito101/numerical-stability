@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────
+# params.yaml  –  single source of truth for the whole pipeline
+# ─────────────────────────────────────────────────────────────
+
+data:
+  # ORTOLANG REST API base for ru-fr_interference v1
+  corpus_alias: ru-fr_interference
+  corpus_version: v1
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+  # Minimum number of different speakers that must have
+  # pronounced a word for it to be kept
+  min_speakers: 2
+  # Minimum recordings per (speaker, word) pair
+  min_reps_per_speaker: 2
+
+embeddings:
+  model: facebook/wav2vec2-base   # HuggingFace model id
+  layer: -1                       # which transformer layer to pool (-1 = last)
+  pooling: mean                   # mean | max | first
+  output_dir: data/embeddings
+  # wav2vec2 expects 16 kHz mono
+  target_sr: 16000
+
+precision:
+  levels:
+    - float64    # reference
+    - float32
+    - float16
+    - int8       # custom min-max quantisation
+  output_dir: data/precision
+
+distances:
+  metric: cosine      # cosine | euclidean
+  output_dir: data/distances
+
+visualisation:
+  output_dir: results/figures
+  dpi: 150
+  kde_bw: 0.05        # bandwidth for KDE plots
+
+analysis:
+  output_dir: results
+  report_file: results/analysis.md
